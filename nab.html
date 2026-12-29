@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Nab experiment, Kaushik Borah</title>
+  <meta name="description" content="How the Nab experiment measures neutron beta decay: the experiment part by part, the theory, and the phenomenology that joins them.">
+  <meta property="og:title" content="The Nab experiment, Kaushik Borah">
+  <meta property="og:description" content="How the Nab experiment measures neutron beta decay: the experiment part by part, the theory, and the phenomenology that joins them.">
+  <link rel="canonical" href="https://www.kaushikborah.com/nab.html">
+  <meta property="og:url" content="https://www.kaushikborah.com/nab.html">
+  <meta property="og:image" content="https://www.kaushikborah.com/assets/photos/link-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kaushik Borah, Nuclear and Particle Phenomenologist">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#17181a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="nab-page">
+  <a class="skip" href="#theory">Skip the animation</a>
+  <header class="top">
+    <nav aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="research.html" aria-current="true">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="cv.html">CV</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <nav aria-label="On this page">
+      <a href="#top">Experiment</a>
+      <a href="#theory">Theory</a>
+      <a href="#phenomenology">Phenomenology</a>
+      <a href="#role">My part</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div id="journey">
+      <div class="view">
+        <canvas id="journey-view" role="img" aria-label="Animated drawing of the Nab experiment: a neutron decays inside a tall magnetic spectrometer, and the signals of the electron and proton travel through the data acquisition system to a computer screen. The text of each step describes what is shown."></canvas>
+        <div class="controls"><p id="journey-clock"></p><div>
+          <button type="button" id="part-back">Previous</button><button type="button" id="part-next">Next</button><button type="button" id="journey-play">Pause</button><button type="button" id="journey-next">Next neutron</button><button type="button" class="parts-close">Close</button></div></div>
+      </div>
+      <section class="step first" data-step="whole">
+        <div>
+          <h1>The Nab experiment</h1>
+          <p>One free neutron decays. A magnet guides its electron and its proton to two silicon detectors, and the electronics I help maintain record them. Nab runs at the Spallation Neutron Source in Oak Ridge.</p>
+          <p><a class="button" id="parts-open" href="#parts">See it part by part</a></p>
+        </div>
+      </section>
+      <div id="parts" hidden>
+      <section class="step" data-step="beam">
+        <div>
+          <h2>A beam of neutrons</h2>
+          <p>Neutrons from the Spallation Neutron Source cross the spectrometer. Almost all of them pass straight through.</p>
+        </div>
+      </section>
+      <section class="step" data-step="decay">
+        <div>
+          <h2>One of them decays</h2>
+          <p>The neutron turns into a proton, an electron and an antineutrino. The antineutrino leaves unseen. The angle between it and the electron is what Nab is after.</p>
+        </div>
+      </section>
+      <section class="step" data-step="electron">
+        <div>
+          <h2>The electron lands first</h2>
+          <p>The magnetic field guides both particles in spirals. Within nanoseconds the electron reaches the lower detector, a silicon wafer with 127 hexagonal pixels. The pixel it hits lights up.</p>
+        </div>
+      </section>
+      <section class="step" data-step="flight">
+        <div>
+          <h2>The proton takes the long way</h2>
+          <p>The proton is much slower. It passes a 4 tesla filter, then flies about five meters. Its flight time reveals its momentum.</p>
+        </div>
+      </section>
+      <section class="step" data-step="detector">
+        <div>
+          <h2>Seven pixels to search</h2>
+          <p>This is the upper detector, seen from below. The proton should land in the pixel opposite the electron, marked with the bold outline, or in one of its six neighbors. Nab looks for a coincidence only in these seven pixels. The detector is held at −30 kV, which gives the slow proton enough energy to be seen.</p>
+        </div>
+      </section>
+      <section class="step" data-step="chassis">
+        <div>
+          <h2>Two chassis, one clock</h2>
+          <p>A PXIe-1095 chassis reads the upper detector and a PXIe-1085 reads the lower one. Cables carry one 10 MHz clock to both, so their times agree. This is the system I maintain and upgrade.</p>
+        </div>
+      </section>
+      <section class="step" data-step="module">
+        <div>
+          <h2>Every pixel, 250 million times a second</h2>
+          <p>Each chassis holds 16 digitizer modules. A module samples eight pixels and keeps the last 402 ms in memory, while its FPGA looks for pulses.</p>
+        </div>
+      </section>
+      <section class="step" data-step="trigger">
+        <div>
+          <h2>Three checks for a real pulse</h2>
+          <p>The FPGA turns each pulse into a double trapezoid. It triggers when the shape drops below a threshold, passes through zero, and rises above the threshold again. The height gives the energy.</p>
+        </div>
+      </section>
+      <section class="step" data-step="logic">
+        <div>
+          <h2>Finding the pair</h2>
+          <p>Optical fiber carries the triggers to software on the host computer. For each proton, it looks back 12 to 60 µs for an electron in the opposite pixel or one of its six neighbors, then asks for both waveforms.</p>
+        </div>
+      </section>
+      <section class="step" data-step="computer">
+        <div>
+          <h2>One decay, recorded</h2>
+          <p>The electron energy and the proton flight time place the event inside a teardrop. Many millions of events fill it in, and the way they fill it gives the answer.</p>
+          <p><button class="button parts-close" type="button">Back to the whole chain</button></p>
+        </div>
+      </section>
+      </div>
+      <noscript><style>#parts { display: block !important; }</style><p class="wrap">Turn on JavaScript to see the animation.</p></noscript>
+    </div>
+    <p class="sources small">The spectrometer is drawn in its real proportions, with simplified parts. Time is slowed down and the spirals are drawn four times wider than they are. Events are simulated in your browser. Based on the <a href="https://arxiv.org/abs/1811.10047">Nab spectrometer paper</a>, the <a href="https://arxiv.org/abs/2407.17606">Nab data acquisition paper</a>, the <a href="https://arxiv.org/abs/2508.16045">first Nab Dalitz plot paper</a>, and the theses of <a href="https://uknowledge.uky.edu/physastron_etds/108">David Mathews</a> and <a href="https://uknowledge.uky.edu/physastron_etds/128">Austin Nelsen</a>.</p>
+
+
+    <section class="weak" id="theory" aria-labelledby="weak-title">
+      <div>
+        <h2 id="weak-title">Theory: beta decay through the weak force</h2>
+        <p>Inside the neutron, a down quark turns into an up quark and sends out a W boson. The W boson becomes an electron and an antineutrino. This is the weak interaction, the only force that can change one kind of quark into another.</p>
+        <p>When a W boson is involved, the force acts on left-handed particles only. In the formula this appears as a vector part, 1, and an axial part, λγ<sub>5</sub>. The strong force inside the neutron sets λ near −1.275, and that number is hard to calculate. It has to be measured.</p>
+      </div>
+      <div>
+        <img src="assets/diagrams/beta-decay.svg" width="420" height="250" alt="Inside a neutron, a down quark turns into an up quark and emits a W boson, which becomes an electron and an antineutrino" loading=lazy>
+        <img class="equation" src="assets/equations/weak-1.svg" width="310" height="58" alt="L equals minus G F V u d over root 2, times p bar gamma mu, one plus lambda gamma 5, n">
+        <img class="equation" src="assets/equations/weak-2.svg" width="241" height="25" alt="times e bar gamma mu, one minus gamma 5, nu e, plus hermitian conjugate">
+      </div>
+    </section>
+    <section class="one-neutron" aria-labelledby="theory-title">
+      <div class="lead">
+        <h2 id="theory-title">The odds of every decay</h2>
+        <p>Theory gives the odds of each energy and direction. The first diagram is the main one. The other three are small corrections, and Nab is precise enough to need them all.</p>
+      </div>
+      <ol class="orders">
+        <li>
+          <img src="assets/diagrams/neutron-tree.svg" width="420" height="250" alt="A neutron emits a W boson and becomes a proton. The W boson becomes an electron and an antineutrino." loading="lazy">
+          <h3>W exchange</h3>
+          <p>The starting point. One number, λ, sets every angle.</p>
+          <p class="size">Sets a, A and B</p>
+        </li>
+        <li>
+          <img src="assets/diagrams/neutron-virtual-photon.svg" width="420" height="250" alt="The same decay with a photon exchanged between the electron and the proton" loading="lazy">
+          <h3>A photon exchanged</h3>
+          <p>The proton pulls on the electron as it leaves. Many soft photons add up to the Coulomb factor F.</p>
+          <p class="size">Rate +3.4%</p>
+        </li>
+        <li>
+          <img src="assets/diagrams/neutron-real-photon.svg" width="420" height="250" alt="The same decay with a photon radiated by the electron" loading="lazy">
+          <h3>A photon radiated</h3>
+          <p>The electron can also shake off a real photon. It is added to the photon loops, and the infinities cancel.</p>
+          <p class="size">Rate +1.5%, with loops</p>
+        </li>
+        <li>
+          <img src="assets/diagrams/neutron-recoil.svg" width="420" height="250" alt="The same decay with a proton that has inner structure and recoils" loading="lazy">
+          <h3>Recoil and structure</h3>
+          <p>The proton recoils and is not a point. Its magnetism enters through the form factor F<sub>2</sub>.</p>
+          <p class="size">Size of a: +0.5 to +5.6%</p>
+        </li>
+      </ol>
+    </section>
+    <section class="rate white" aria-labelledby="rate-title">
+      <h2 id="rate-title">The differential decay rate</h2>
+      <div class="formula">
+          <div class="term"><div><img class="equation" src="assets/equations/mlhs.svg" width="171" height="59" alt="The differential decay rate in electron energy, electron direction and antineutrino direction equals"></div><p><strong>Decay rate</strong><br>per energy and direction</p></div>
+          <div class="term"><div><img class="equation" src="assets/equations/mg.svg" width="207" height="58" alt="G F squared V u d squared over 32 pi to the fifth, times one plus three lambda squared"></div><p><strong>Strength</strong><br>sets the lifetime</p></div>
+          <div class="term"><div><img class="equation" src="assets/equations/mps.svg" width="171" height="28" alt="p e E e times E zero minus E e squared"></div><p><strong>Phase space</strong><br>shape of the spectrum</p></div>
+          <div class="term"><div><img class="equation" src="assets/equations/mf.svg" width="67" height="25" alt="F of E e"></div><p><strong>Coulomb</strong><br>+3.4%</p></div>
+          <div class="term"><div><img class="equation" src="assets/equations/mrc1.svg" width="146" height="46" alt="one plus alpha over pi times g of E e"></div><p><strong>Photons</strong><br>+1.5%</p></div>
+          <div class="term"><div><img class="equation" src="assets/equations/mrc2.svg" width="116" height="54" alt="plus R of E e over M"></div><p><strong>Recoil</strong><br>+0.2%</p></div>
+      </div>
+      <div class="formula">
+          <div class="term"><div><img class="equation" src="assets/equations/mone.svg" width="49" height="45" alt="times, one"></div><p><strong>All directions</strong><br>equal</p></div>
+          <div class="term nab"><div><img class="equation" src="assets/equations/ma.svg" width="120" height="59" alt="plus a times p e dot p nu over E e E nu"></div><p><strong>Electron and antineutrino</strong><br>Nab measures a</p></div>
+          <div class="term nab"><div><img class="equation" src="assets/equations/mb.svg" width="85" height="49" alt="plus b times m e over E e"></div><p><strong>New forces?</strong><br>Nab measures b</p></div>
+          <div class="term wide"><div><img class="equation" src="assets/equations/mpol.svg" width="398" height="59" alt="plus the neutron spin dotted into A p e over E e plus B p nu over E nu plus D p e cross p nu over E e E nu"></div><p><strong>Neutron spin</strong><br>needs a polarized beam; Nab’s is not</p></div>
+      </div>
+      <div class="coefficients">
+        <img class="equation" src="assets/equations/coefficient-a.svg" width="116" height="49" alt="a equals one minus lambda squared over one plus three lambda squared">
+        <img class="equation" src="assets/equations/electron-asymmetry.svg" width="157" height="47" alt="A equals minus two lambda times one plus lambda over one plus three lambda squared">
+        <img class="equation" src="assets/equations/antineutrino-asymmetry.svg" width="157" height="47" alt="B equals minus two lambda times one minus lambda over one plus three lambda squared">
+        <img class="equation" src="assets/equations/zero-coefficients.svg" width="93" height="16" alt="b equals D equals zero">
+      </div>
+      <p>These are the Standard Model values at leading order, with λ = g<sub>A</sub>/g<sub>V</sub> = −1.2753. A nonzero b would point to scalar or tensor forces. A nonzero D would point to broken time reversal.</p>
+    </section>
+    <div id="theory-charts">
+    <section class="corrections" aria-labelledby="corrections-title">
+      <h2 id="corrections-title">Small corrections that Nab cannot ignore</h2>
+      <div class="charts">
+        <figure>
+          <figcaption><h3>Decay rate</h3><p>Change caused by each correction, against electron energy.</p></figcaption>
+          <div class="chart" id="chart-rate" data-label="Change in the decay rate against electron energy. Coulomb attraction falls from above 8 percent at low energy to about 3 percent. Photons add about 2 percent at low energy and fall to zero near the end point. Recoil and weak magnetism go from about minus 0.1 percent to plus 0.6 percent."></div>
+        </figure>
+        <figure>
+          <figcaption><h3>The coefficient a</h3><p>The shaded band is Nab’s goal, 0.1%. Recoil moves a by more than fifty times that near the end point.</p></figcaption>
+          <div class="chart" id="chart-a" data-label="The coefficient a against electron energy. W exchange alone gives minus 0.1065 at every energy. Photons make it slightly larger in size. Recoil takes it from minus 0.107 at low energy to minus 0.1126 at the end point."></div>
+        </figure>
+      </div>
+      <p class="small">Computed in your browser for λ = −1.2753, to first order in α and 1/M, from the formulas in <a href="https://arxiv.org/abs/1212.0332">Ivanov, Pitschmann and Troitskaya</a>. The recoil terms were checked against an exact calculation. The Coulomb factor uses its nonrelativistic form. The short-distance part of the radiative corrections does not depend on energy, so it is absorbed into the couplings. Input: <a href="https://pdg.lbl.gov">Particle Data Group</a>.</p>
+    </section>
+    <section class="crossing" id="phenomenology" aria-labelledby="sees-title">
+      <div class="lead">
+        <h2 id="sees-title">Phenomenology: what Nab actually sees</h2>
+        <p>Theorists often calculate the total decay rate. Nab does not see that. It records decays one at a time, each with an electron energy and a proton flight time, which gives the proton’s momentum. So it sees the double differential decay rate: how often each combination happens.</p>
+      </div>
+      <div class="charts rates">
+        <div>
+          <h3>Total rate: one number</h3>
+          <p>Add up every energy and direction, and one number is left. It sets the neutron’s lifetime, about 15 minutes.</p>
+          <img class="equation" src="assets/equations/total-rate.svg" width="322" height="52" alt="One over the neutron lifetime equals the total rate, which is proportional to G F squared times V u d squared times one plus three lambda squared">
+          <p>In that sum the angle between the electron and the antineutrino cancels, and the coefficient <i>a</i> goes with it.</p>
+          <img class="equation" src="assets/equations/angle-sum.svg" width="336" height="60" alt="The integral over cosine theta from minus one to one of one plus a beta cosine theta equals two">
+          <p>The number that remains mixes two unknowns, V<sub>ud</sub> and λ. It cannot tell them apart.</p>
+        </div>
+        <div>
+          <h3>Double differential rate: a whole map</h3>
+          <p>Keep every combination apart, and the rate becomes a map over electron energy and proton momentum squared.</p>
+          <img class="equation" src="assets/equations/map-1.svg" width="300" height="63" alt="The rate per electron energy and proton momentum squared is proportional to E e E nu times, one plus b m e over E e">
+          <img class="equation" src="assets/equations/map-2.svg" width="236" height="61" alt="plus a times p p squared minus p e squared minus p nu squared, over 2 E e E nu">
+          <p>Here <i>a</i> survives, as a slope across the map. The slope gives λ on its own.</p>
+        </div>
+      </div>
+    </section>
+    <section class="crossing" aria-labelledby="crossing-title">
+      <div class="lead">
+        <h2 id="crossing-title">How the angle shows up in the detector</h2>
+        <div>
+          <p>Nab cannot see the antineutrino, so it cannot see the angle in the formula. Momentum conservation hides that angle in the proton’s momentum, and the proton’s flight time reveals the momentum.</p>
+          <img class="equation" src="assets/equations/pp.svg" width="270" height="28" alt="p p squared equals p e squared plus p nu squared plus two p e p nu cosine theta e nu">
+          <img class="equation" src="assets/equations/tp.svg" width="404" height="70" alt="The proton flight time equals its mass over its momentum times the integral of d z over a square root that depends on the magnetic field and the electric potential">
+        </div>
+      </div>
+      <div class="charts">
+        <figure>
+          <figcaption><h3>Every allowed decay</h3><p>Proton momentum squared, in MeV²/c², against electron energy. Darker means more likely.</p></figcaption>
+          <div class="chart" id="chart-drop" data-label="A teardrop shaped region that holds every allowed pair of electron energy and proton momentum squared. White points are decays from the animation above."></div>
+          <p class="note" id="out-count">Decays from the animation above will land here as white points.</p>
+        </figure>
+        <figure>
+          <figcaption><h3>One slice through it</h3><p>Relative number of decays at one electron energy. The slope measures a.</p></figcaption>
+          <div class="chart" id="chart-slice" data-label="At a fixed electron energy the number of decays falls in a straight line as proton momentum squared grows. The slope is proportional to a."></div>
+          <p class="note">Dashed line: λ = −1.2753. The axis starts at 0.88.</p>
+        </figure>
+      </div>
+      <div class="settings">
+        <label for="set-lambda">Change λ <output id="out-lambda" for="set-lambda">−1.275</output><input type="range" id="set-lambda" min="-1.4" max="-1.15" step="0.005" value="-1.275"></label>
+        <label for="set-energy">Move the slice <output id="out-energy" for="set-energy">300 keV</output><input type="range" id="set-energy" min="60" max="700" step="10" value="300"></label>
+        <dl>
+          <div><dt>a</dt><dd id="out-a"></dd></div>
+        </dl>
+      </div>
+      <p class="small">Leading order values. When a photon is radiated the proton’s momentum shifts too, so Nab’s analysis needs radiative corrections made for this observable. Flight time formula: <a href="https://uknowledge.uky.edu/physastron_etds/128">Austin Nelsen’s thesis</a>.</p>
+      <noscript>Turn on JavaScript to see the charts.</noscript>
+    </section>
+    </div>
+    <section class="rate" aria-labelledby="learn-title">
+      <h2 id="learn-title">What the shape can tell us</h2>
+      <div class="two">
+        <div>
+          <h3><i>a</i> tells how the weak force splits</h3>
+          <img class="equation" src="assets/equations/coefficient-a.svg" width="138" height="58" alt="a equals one minus lambda squared over one plus three lambda squared">
+          <p>The coefficient <i>a</i> links the directions of the electron and the antineutrino. It gives λ, the ratio of the axial to the vector coupling. Nab aims to measure <i>a</i> to 0.1%.</p>
+        </div>
+        <div>
+          <h3><i>b</i> looks for something new</h3>
+          <img class="equation" src="assets/equations/mb.svg" width="102" height="59" alt="plus b times m e over E e">
+          <p>In the Standard Model <i>b</i> is zero at leading order. A nonzero value would point to scalar or tensor forces that nobody has seen yet. It would show up as a change in the shape of the electron spectrum.</p>
+        </div>
+      </div>
+      <div class="closing">
+        <h3>With the neutron lifetime, λ tests quark mixing</h3>
+        <p>Other experiments measure the lifetime, which gives the total rate. That rate mixes V<sub>ud</sub> with λ, and Nab gives λ on its own. Together they give V<sub>ud</sub>, which tests whether the Standard Model’s quark mixing adds up.</p>
+      </div>
+    </section>
+    <section class="role" id="role" aria-labelledby="role-title">
+      <div class="role-photo">
+        <img src="assets/photos/spallation-neutron-source.jpg" alt="The Spallation Neutron Source building at Oak Ridge National Laboratory" loading="lazy">
+        <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Spallation_Neutron_Source_(49940987888).jpg">Oak Ridge National Laboratory</a>, cropped, <a href="https://creativecommons.org/licenses/by/2.0/">CC&nbsp;BY&nbsp;2.0</a></p>
+      </div>
+      <div class="role-text">
+        <h2 id="role-title">My part in Nab</h2>
+        <h3>Data acquisition</h3>
+        <p>I maintain and upgrade the system that carries each signal from the detectors to the computer.</p>
+        <h3>Running the experiment</h3>
+        <p>I take part in commissioning and data taking at the Spallation Neutron Source.</p>
+        <h3>Analysis</h3>
+        <p>I take part in the analysis that turns recorded decays into a measurement.</p>
+        <p class="cite"><a href="https://arxiv.org/abs/2511.16678">From commissioning to precision data-taking: resolving operational challenges in the Nab detector systems</a>. EPJ Web Conf. 378, 04001 (2026)</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="more">
+    <nav aria-label="More pages"><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></nav>
+    <p>Kaushik Borah<br><a href="mailto:borahk@ornl.gov">borahk@ornl.gov</a></p>
+  </footer>
+  <script src="assets/theory.js" defer></script>
+  <script src="assets/nab-journey.js" defer></script>
+</body>
+</html>
