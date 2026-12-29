@@ -224,8 +224,9 @@ main { scroll-margin-top: 56px; }
 .places li:first-child > * { padding-left: var(--side); }
 .places li:last-child > * { padding-right: var(--side); }
 .place { padding-top: clamp(8px, .8vw, 20px); padding-bottom: clamp(8px, .6vw, 14px); }
-.place strong { display: block; font-size: clamp(20px, 1.86vw, 35px); line-height: 1.15; font-weight: 800; letter-spacing: -.03em; }
-.place p { margin-top: clamp(4px, .4vw, 8px); font-size: clamp(16px, 1.13vw, 20px); line-height: 1.3; text-wrap: balance; }
+.place img { width: auto; height: clamp(42px, 3.5vw, 66px); }
+.place img[src*=fermilab] { height: clamp(30px, 2.5vw, 48px); margin: clamp(6px, .5vw, 9px) 0; }
+.place p { margin-top: clamp(17px, 1.5vw, 28px); /* the rules of the logos ask for this much room */ font-size: clamp(16px, 1.13vw, 20px); line-height: 1.3; text-wrap: balance; }
 .places .drawing { position: relative; padding-top: 4px; background: var(--ink); }
 .places .drawing span { display: block; aspect-ratio: 460 / 384; } /* the room of the drawing. Its canvas covers the gaps too, so that the points can cross them */
 .places canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -351,7 +352,6 @@ main { scroll-margin-top: 56px; }
   .split, .lead, .charts, .two { column-gap: 40px; }
   .who { text-wrap: balance; }
   .places ul { --gap: 2vw; }
-  .place strong { font-size: 2.08vw; } /* the longest name stays on one line */
   .place p { font-size: 15px; }
   .topic h2 { font-size: 2.14vw; }
   .places.ready .real-data h2 + p { position: static; height: auto; }
@@ -372,7 +372,7 @@ main { scroll-margin-top: 56px; }
   .places li { grid-row: auto; grid-template-rows: none; }
   .places li > :nth-child(n) { padding-left: var(--side); padding-right: var(--side); }
   .place { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding-top: 9px; padding-bottom: 9px; background: #fff; box-shadow: 0 -1px #fff; } /* no dark hairline between them */
-  .place strong { width: clamp(132px, 38vw, 150px); width: clamp(132px, 38cqw, 150px); font-size: 18px; text-wrap: balance; }
+  .place img:nth-child(n) { width: clamp(132px, 38vw, 150px); width: clamp(132px, 38cqw, 150px); height: auto; margin: 0; }
   .place p { flex: 1 1 12.4em; margin: 0; font-size: min(3.6vw, 14px); font-size: min(3.6cqw, 14px); }
   .places.ready li { display: contents; }
   .places .drawing, .topic { background: none; box-shadow: none; }
@@ -410,4 +410,3 @@ main { scroll-margin-top: 56px; }
   .nab-page .top nav { position: relative; z-index: 2; gap: 0; padding: 0 var(--side); background: var(--ink); color: #fff; }
   .nab-page .top nav:first-child { position: sticky; top: 0; z-index: 3; padding-top: 6px; padding-bottom: 6px; }
 }
-@media (max-width: 346px) { .place strong { width: 100%; } } /* the text stands below the name here */

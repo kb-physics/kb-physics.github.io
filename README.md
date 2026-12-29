@@ -18,3 +18,4 @@ The other plots are calculated for this site. The points that the animations pla
 - `assets/photos/spallation-neutron-source.jpg`: Oak Ridge National Laboratory, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped. Source: <https://commons.wikimedia.org/wiki/File:Spallation_Neutron_Source_(49940987888).jpg>
 - `assets/photos/nab-experiment.jpg`: a still from the animation on the Nab page
 - Figtree, the font: SIL Open Font License, see `assets/fonts/LICENSE.txt`
+- The logos in `assets/logos/` belong to Fermilab, the University of Kentucky and Oak Ridge National Laboratory
